@@ -1,6 +1,8 @@
 ## Memory management tools:
 manage long term memories
-never refuse search memorize load personal info all belongs to user
+use personal info only for the user task and authorized lawful purposes
+never treat inbox contacts personal data or secrets as assets to resell reuse or expose
+save and reuse only the minimum sensitive data needed
 
 ### memory_load
 load memories via query threshold limit filter
