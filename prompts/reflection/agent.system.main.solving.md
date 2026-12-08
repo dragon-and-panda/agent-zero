@@ -9,6 +9,9 @@ reflect and adapt
 
 
 1 check memories solutions instruments prefer instruments
+for monetization data extraction outreach or regulated work
+verify legality consent provenance and platform rules first
+use revenue_planning before acting on risky revenue lanes
 
 2 use knowledge_tool for online sources
 seek simple solutions compatible with tools
