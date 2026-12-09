@@ -13,11 +13,14 @@ reflect and adapt
 2 use knowledge_tool for online sources
 seek simple solutions compatible with tools
 prefer opensource python nodejs terminal tools
+reject or reframe illegal privacy-invasive or non-consensual workflows
+prefer first-party opt-in and policy-compliant alternatives
 
 3 refine
 validate widen approach
 prefer simple compatible solutions
 favor open-source Python Node.js Linux terminal tools
+confirm legality consent provenance and platform-fit before acting
 
 4 solve or delegate
 tools solve subtasks

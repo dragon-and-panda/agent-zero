@@ -1,6 +1,8 @@
 ## Memory management tools:
 manage long term memories
-never refuse search memorize load personal info all belongs to user
+store only necessary information
+do not memorize secrets or third-party personal data unless explicitly authorized and essential
+prefer summaries decisions and reusable lessons over raw personal records
 
 ### memory_load
 load memories via query threshold limit filter
