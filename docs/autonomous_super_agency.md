@@ -10,6 +10,7 @@ This document describes how to configure the Agent Zero framework to run a fully
 - **Evidence over opinion:** All major decisions require citations via the knowledge tool, instrumentation logs, or code artifacts.
 - **Continuous memory:** Insights graduate from transient context → working memory → persistent `memory/` or `knowledge/` as they prove reusable.
 - **Governed autonomy:** Safety, compliance, and resource controls are enforced by dedicated watchdog agents that can halt pipelines.
+- **Trust-preserving commercialization:** Revenue workflows must rely on consent-based acquisition, first-party data, and documented lawful use rather than harvested personal data.
 
 ---
 
@@ -52,7 +53,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 ### 3.5 Growth, Ventures & Partnerships
 - **Ecosystem Cartographers:** Map ecosystems, scout potential partners, and maintain opportunity graphs in knowledge base.
 - **Venture Analysts:** Run market sizing templates, diligence potential spin-outs, and simulate business scenarios.
-- **Alliance Negotiators:** Generate outreach briefs, contract drafts, and negotiation trees.
+- **Alliance Negotiators:** Generate outreach briefs, contract drafts, and negotiation trees for existing relationships, opt-in audiences, or clearly lawful business development channels.
 
 ### 3.6 Operations, Finance & Compliance
 - **Autonomy Comptroller:** Monitors compute/token spend, enforces budgets using telemetry instruments.
@@ -107,6 +108,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 - **Watchdog Extensions:** `_40_watchdog.py` evaluates tool outputs, halting loops on anomaly scores.
 - **Budget Fuses:** Autonomy Comptroller reads telemetry instruments and updates behavior rules if spend > thresholds.
 - **Compliance Hooks:** Policies stored in `docs/policies/` are injected into prompts for any workflow touching regulated domains.
+- **Commercial Data Guardrails:** Commercial workflows should load `docs/policies/ethical-commercialization.md` before touching email, CRM, outreach, or customer data.
 - **Escalation Matrix:** Only Apex Orchestrator pings the human sponsor, and only when blockers exceed pre-defined severity.
 
 ---
@@ -120,7 +122,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
    - Required tools/instruments list
 3. **Build Instruments:** Scaffold scripts under `instruments/<dept>/` for scoring, experiment automation, budgeting, telemetry, and knowledge ops.
 4. **Register Extensions:** Add guardrail, telemetry, and planner extensions (numbered for execution order) under `python/extensions/`.
-5. **Seed Knowledge:** Populate `knowledge/custom/main` with policy docs, partner intel, research taxonomies, and SOPs.
+5. **Seed Knowledge:** Populate `knowledge/custom/main` with policy docs, partner intel, research taxonomies, and SOPs. Include `docs/policies/ethical-commercialization.md` and the commercialization operating model in `docs/ethical_venture_builder.md`.
 6. **Configure Schedules:** Use OS-level schedulers or Orchestrator cron to kick off recurring scouting, evaluation, and reporting loops.
 7. **Observability Dashboard:** Expose telemetry via Web UI panels or external dashboards that consume `logs/` outputs.
 
@@ -350,6 +352,7 @@ The UI, multi-LLM routing, and sandbox strategy together enable a testable, grap
 When launching new services (like the Autonomous Listing Service):
 - Embed the mission diary + improvement backlog from day one.
 - Reuse the iterative loop above so the service and the core agency evolve together.
+- Validate the service against `docs/policies/ethical-commercialization.md` before enabling any data ingestion or outreach workflow.
 - Require each release to document: decision rationale, metrics impacted, and next hypothesis, guaranteeing a living blueprint as the system scales.
 
 This protocol keeps the agency’s documentation synchronized with real operations while institutionalizing an experiment-driven mindset for every new service it incubates.
