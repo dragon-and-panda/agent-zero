@@ -53,6 +53,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 - **Ecosystem Cartographers:** Map ecosystems, scout potential partners, and maintain opportunity graphs in knowledge base.
 - **Venture Analysts:** Run market sizing templates, diligence potential spin-outs, and simulate business scenarios.
 - **Alliance Negotiators:** Generate outreach briefs, contract drafts, and negotiation trees.
+- **Revenue guardrail:** Audience growth and outbound systems must use first-party, consent-based, or properly licensed data only; harvested inbox/contact data is never treated as a resellable asset.
 
 ### 3.6 Operations, Finance & Compliance
 - **Autonomy Comptroller:** Monitors compute/token spend, enforces budgets using telemetry instruments.
@@ -107,6 +108,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 - **Watchdog Extensions:** `_40_watchdog.py` evaluates tool outputs, halting loops on anomaly scores.
 - **Budget Fuses:** Autonomy Comptroller reads telemetry instruments and updates behavior rules if spend > thresholds.
 - **Compliance Hooks:** Policies stored in `docs/policies/` are injected into prompts for any workflow touching regulated domains.
+- **Data handling rule:** Email RAG, CRM analysis, and outreach workflows must follow `docs/policies/compliance_pack.md`, including the ban on unauthorized mailbox use and contact-list resale.
 - **Escalation Matrix:** Only Apex Orchestrator pings the human sponsor, and only when blockers exceed pre-defined severity.
 
 ---
