@@ -44,6 +44,7 @@ PROHIBITED_SIGNALS = (
 )
 BROKERAGE_TERMS = ("sell", "resell", "broker", "rent")
 LIST_TERMS = ("email", "emails", "address", "addresses", "contact", "contacts", "list")
+NEGATION_MARKERS = ("no ", "not ", "without ", "avoid ", "avoiding ", "never ")
 
 
 def normalize_level(value: str, default: str = "medium") -> str:
@@ -60,14 +61,36 @@ def normalize_value(value: str, allowed: set[str], default: str) -> str:
 
 def contains_signal(text: str, signals: tuple[str, ...]) -> bool:
     lowered = text.lower()
-    return any(signal in lowered for signal in signals)
+    return any(has_non_negated_match(lowered, signal) for signal in signals)
+
+
+def has_non_negated_match(text: str, signal: str) -> bool:
+    start = 0
+    while True:
+        index = text.find(signal, start)
+        if index == -1:
+            return False
+        window = text[max(0, index - 24) : index]
+        if not any(marker in window for marker in NEGATION_MARKERS):
+            return True
+        start = index + len(signal)
 
 
 def implies_contact_list_resale(text: str) -> bool:
     lowered = text.lower()
-    return any(term in lowered for term in BROKERAGE_TERMS) and any(
-        term in lowered for term in LIST_TERMS
-    )
+    for broker_term in BROKERAGE_TERMS:
+        start = 0
+        while True:
+            index = lowered.find(broker_term, start)
+            if index == -1:
+                break
+            window = lowered[max(0, index - 24) : index]
+            if not any(marker in window for marker in NEGATION_MARKERS):
+                followup = lowered[index : index + 48]
+                if any(term in followup for term in LIST_TERMS):
+                    return True
+            start = index + len(broker_term)
+    return False
 
 
 def infer_personal_data_scope(*parts: str) -> bool:
