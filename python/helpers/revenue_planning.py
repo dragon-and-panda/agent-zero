@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 
 RISK_LEVELS = {"low", "medium", "high"}
 KNOWN_CONSENT = {"explicit", "contractual", "internal", "unknown", "none"}
@@ -44,6 +46,34 @@ PROHIBITED_SIGNALS = (
 )
 BROKERAGE_TERMS = ("sell", "resell", "broker", "rent")
 LIST_TERMS = ("email", "emails", "address", "addresses", "contact", "contacts", "list")
+NEGATION_WORDS = {
+    "avoid",
+    "avoided",
+    "avoids",
+    "ban",
+    "banned",
+    "bans",
+    "block",
+    "blocked",
+    "blocks",
+    "disallow",
+    "disallowed",
+    "disallows",
+    "forbid",
+    "forbidden",
+    "forbids",
+    "never",
+    "no",
+    "not",
+    "prevent",
+    "prevented",
+    "prevents",
+    "prohibit",
+    "prohibited",
+    "prohibits",
+    "without",
+}
+WORD_RE = re.compile(r"[a-z0-9']+")
 
 
 def normalize_level(value: str, default: str = "medium") -> str:
@@ -60,19 +90,50 @@ def normalize_value(value: str, allowed: set[str], default: str) -> str:
 
 def contains_signal(text: str, signals: tuple[str, ...]) -> bool:
     lowered = text.lower()
-    return any(signal in lowered for signal in signals)
+    return any(has_unnegated_phrase(lowered, signal) for signal in signals)
 
 
 def implies_contact_list_resale(text: str) -> bool:
     lowered = text.lower()
-    return any(term in lowered for term in BROKERAGE_TERMS) and any(
-        term in lowered for term in LIST_TERMS
+    return any(has_unnegated_phrase(lowered, term) for term in BROKERAGE_TERMS) and any(
+        has_phrase(lowered, term) for term in LIST_TERMS
     )
 
 
 def infer_personal_data_scope(*parts: str) -> bool:
     lowered = " ".join(parts).lower()
-    return any(term in lowered for term in PERSONAL_DATA_TERMS)
+    return any(has_phrase(lowered, term) for term in PERSONAL_DATA_TERMS)
+
+
+def tokenize(text: str) -> list[str]:
+    return WORD_RE.findall(text.lower())
+
+
+def has_phrase(text: str, phrase: str) -> bool:
+    phrase_words = tokenize(phrase)
+    if not phrase_words:
+        return False
+    words = tokenize(text)
+    width = len(phrase_words)
+    return any(
+        words[index : index + width] == phrase_words
+        for index in range(len(words) - width + 1)
+    )
+
+
+def has_unnegated_phrase(text: str, phrase: str, lookback: int = 4) -> bool:
+    phrase_words = tokenize(phrase)
+    if not phrase_words:
+        return False
+    words = tokenize(text)
+    width = len(phrase_words)
+    for index in range(len(words) - width + 1):
+        if words[index : index + width] != phrase_words:
+            continue
+        prefix = words[max(0, index - lookback) : index]
+        if not any(word in NEGATION_WORDS for word in prefix):
+            return True
+    return False
 
 
 def recommended_lanes(personal_data_scope: bool) -> list[str]:
