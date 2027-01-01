@@ -1,0 +1,6 @@
+email,consent,segment,notes
+alex@example.com,yes,newsletter,Synthetic opted-in contact
+blair@example.com,no,prospect,Synthetic non-consented record
+casey@example.com,opt_in,customer,Synthetic opted-in contact
+alex@example.com,yes,newsletter,Duplicate synthetic row
+devon@example.com,subscribed,events,Synthetic opted-in contact

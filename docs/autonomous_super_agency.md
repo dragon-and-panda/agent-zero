@@ -10,6 +10,7 @@ This document describes how to configure the Agent Zero framework to run a fully
 - **Evidence over opinion:** All major decisions require citations via the knowledge tool, instrumentation logs, or code artifacts.
 - **Continuous memory:** Insights graduate from transient context → working memory → persistent `memory/` or `knowledge/` as they prove reusable.
 - **Governed autonomy:** Safety, compliance, and resource controls are enforced by dedicated watchdog agents that can halt pipelines.
+- **Compliance-first monetization:** Revenue ideas must route through `docs/policies/compliance_pack.md`, `docs/autonomous_revenue_system.md`, `python/tools/revenue_planning.py`, and `instruments/strategy/score.sh` before activation.
 
 ---
 
@@ -68,7 +69,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 | Prompt hierarchy | `prompts/default/` → `prompts/super-agency/` | Copy defaults, add persona-specific files, reference via settings. |
 | Behavior rules | `behaviour/*.md` + `python/tools/behaviour_adjustment.py` | Executive Cortex updates rules at runtime for global pivots. |
 | Tools & instruments | `python/tools/`, `instruments/` | Department-specific instruments encapsulate workflows without bloating prompts. |
-| Memory & knowledge | `memory/`, `knowledge/`, `docs/` | Research insights and SOPs persist for reuse and grounding. |
+| Memory & knowledge | `memory/`, `knowledge/`, `docs/` | Research insights, revenue SOPs, and compliance guidance persist for reuse and grounding. |
 | Extensions | `python/extensions/` | Add watchdog, telemetry, and summarization hooks to enforce autonomy constraints. |
 | Web UI + CLI | `webui/`, `run_cli.py`, Docker stack | Enables monitoring dashboards and manual overrides if needed. |
 
@@ -78,7 +79,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 
 ### 5.1 Mission Intake & Prioritization
 1. Human sponsor (or previous quarter review) drops intents into `docs/strategy/incoming.md`.
-2. Apex Orchestrator ingests intents, runs scoring instrument (`instruments/strategy/score.sh`), and updates `behaviour.md` with fresh OKRs.
+2. Apex Orchestrator ingests intents, runs `python/tools/revenue_planning.py` for PASS / HOLD / REJECT screening when monetization is involved, then runs `instruments/strategy/score.sh` for viable lanes and updates `behaviour.md` with fresh OKRs.
 3. Portfolio Navigator spawns/updates Domain Studio agents with scoped mandates, dependencies, and resource envelopes.
 
 ### 5.2 Research Sprint Loop
@@ -107,6 +108,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 - **Watchdog Extensions:** `_40_watchdog.py` evaluates tool outputs, halting loops on anomaly scores.
 - **Budget Fuses:** Autonomy Comptroller reads telemetry instruments and updates behavior rules if spend > thresholds.
 - **Compliance Hooks:** Policies stored in `docs/policies/` are injected into prompts for any workflow touching regulated domains.
+- **Revenue Guardrails:** Monetization workflows must cite the compliance pack and the revenue-system guide before data handling or delivery begins.
 - **Escalation Matrix:** Only Apex Orchestrator pings the human sponsor, and only when blockers exceed pre-defined severity.
 
 ---
@@ -214,6 +216,8 @@ Store each persona file as a reusable fragment referenced from `agent.system.mai
 | `telemetry_push.sh` | `instruments/ops/` | Publishes mission KPIs to shared dashboards. |
 | `knowledge_ingest.py` | `instruments/research/` | Normalizes scouting outputs and stores them in `knowledge/custom/main`. |
 | `compliance_pack.md` | `docs/policies/` | Canonical policy bundle referenced by Compliance Guardian. |
+| `revenue_planning.py` | `python/tools/` | PASS / HOLD / REJECT screen for monetization and data-use ideas. |
+| `consent_contact_extract.sh` | `instruments/custom/consent_contact_extract/` | Filters first-party CSV exports down to explicitly consented contacts only. |
 
 ### Build Steps
 1. **Prompts:** Generate persona files using the template in Section 8 and register them in `agent.system.main.md`.
