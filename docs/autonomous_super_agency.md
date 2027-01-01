@@ -52,7 +52,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 ### 3.5 Growth, Ventures & Partnerships
 - **Ecosystem Cartographers:** Map ecosystems, scout potential partners, and maintain opportunity graphs in knowledge base.
 - **Venture Analysts:** Run market sizing templates, diligence potential spin-outs, and simulate business scenarios.
-- **Alliance Negotiators:** Generate outreach briefs, contract drafts, and negotiation trees.
+- **Alliance Negotiators:** Generate outreach briefs, contract drafts, and negotiation trees only for opted-in, first-party, or clearly authorized channels.
 
 ### 3.6 Operations, Finance & Compliance
 - **Autonomy Comptroller:** Monitors compute/token spend, enforces budgets using telemetry instruments.
@@ -78,8 +78,9 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 
 ### 5.1 Mission Intake & Prioritization
 1. Human sponsor (or previous quarter review) drops intents into `docs/strategy/incoming.md`.
-2. Apex Orchestrator ingests intents, runs scoring instrument (`instruments/strategy/score.sh`), and updates `behaviour.md` with fresh OKRs.
-3. Portfolio Navigator spawns/updates Domain Studio agents with scoped mandates, dependencies, and resource envelopes.
+2. Apex Orchestrator routes any monetization intent through `docs/policies/compliance_pack.md`, `docs/autonomous_revenue_system.md`, and the `revenue_planning` tool before work begins.
+3. Apex Orchestrator scores viable ideas with `instruments/strategy/score.sh` and updates `behaviour.md` with fresh OKRs.
+4. Portfolio Navigator spawns or updates Domain Studio agents only for lanes that clear legality, consent, provenance, and platform-fit gates.
 
 ### 5.2 Research Sprint Loop
 1. Scouting Agents continuously run watchlists (scheduled via cron + CLI) and push summaries to knowledge base.
@@ -107,6 +108,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 - **Watchdog Extensions:** `_40_watchdog.py` evaluates tool outputs, halting loops on anomaly scores.
 - **Budget Fuses:** Autonomy Comptroller reads telemetry instruments and updates behavior rules if spend > thresholds.
 - **Compliance Hooks:** Policies stored in `docs/policies/` are injected into prompts for any workflow touching regulated domains.
+- **Revenue Gating:** Requests involving inbox data, outreach, lead generation, or monetization are screened with the `revenue_planning` tool before implementation.
 - **Escalation Matrix:** Only Apex Orchestrator pings the human sponsor, and only when blockers exceed pre-defined severity.
 
 ---
