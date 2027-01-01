@@ -17,6 +17,7 @@ Build a self-sustaining financial system through legal, ethical, and automation-
    - source: owner-authorized first-party inbox exports
    - use: extract opted-in contacts, clean duplicates, route support and sales signals
    - monetization: setup fee plus recurring maintenance
+   - playbook: `docs/programs/agentic_financial_system/inbox_to_crm_playbook.md`
 
 2. **autonomous listing service**
    - source: first-party seller assets and listing data

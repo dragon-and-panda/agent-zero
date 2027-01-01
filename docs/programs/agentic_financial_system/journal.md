@@ -8,6 +8,13 @@
 - added a consent-only contact extraction instrument for first-party csv exports
 - prioritized first-party service lanes over brokerage or scraping schemes
 
+## 2027-01-01 revenue-system hardening
+
+- added `docs/autonomous_revenue_system.md` as the operator-facing guide for compliant revenue lanes
+- added `docs/programs/agentic_financial_system/inbox_to_crm_playbook.md` for first-party inbox-to-crm hygiene delivery
+- added a synthetic opt-in CSV sample under `instruments/custom/consent_contact_extract/examples/`
+- tightened documentation links so future runs can route monetization ideas through the compliance pack and planning gates
+
 ## next review checklist
 
 - run candidate ideas through the revenue planning tool
