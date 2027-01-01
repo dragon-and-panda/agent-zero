@@ -7,7 +7,9 @@ To begin with Agent Zero, follow the links below for detailed guides on various 
 - **[Usage Guide](usage.md):** Explore GUI features and usage scenarios.
 - **[Architecture Overview](architecture.md):** Understand the internal workings of the framework.
 - **[Compliance Pack](policies/compliance_pack.md):** Guardrails for privacy, consent, and lawful monetization workflows.
+- **[Autonomous Revenue System](autonomous_revenue_system.md):** Safe revenue lanes and the intake-to-delivery loop for autonomous monetization.
 - **[Agentic Financial System Program](programs/agentic_financial_system/charter.md):** Compliant revenue lanes, mission charter, and current operating rules.
+- **[Inbox to CRM Hygiene Playbook](programs/agentic_financial_system/inbox_to_crm_playbook.md):** Concrete first-party Phase 1 workflow for consented contact cleanup.
 - **[Autonomous Listing Service](autonomous_listing_service.md):** A first-party services lane for revenue generation.
 - **[Autonomous Super-Agency Blueprint](autonomous_super_agency.md):** Long-range autonomous operating model and org design.
 - **[Token Compression Protocol](token_compression_protocol.md):** Run the TCP service and integrate it with clients (including browser extensions).

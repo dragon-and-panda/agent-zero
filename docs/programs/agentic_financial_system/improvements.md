@@ -2,8 +2,8 @@
 
 ## now
 
-- [ ] add a small operator playbook for first-party inbox to crm hygiene delivery
-- [ ] add a sample consented contact csv and dry-run instructions for the extraction instrument
+- [x] add a small operator playbook for first-party inbox to crm hygiene delivery
+- [x] add a sample consented contact csv and dry-run instructions for the extraction instrument
 - [ ] define pricing heuristics for the listing service and workflow automation lanes
 
 ## next

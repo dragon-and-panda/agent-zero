@@ -1,0 +1,7 @@
+email,consent,segment
+alex@example.com,yes,newsletter
+sam@example.com,no,newsletter
+JORDAN@example.com,opt_in,webinar
+jordan@example.com,opt_in,webinar
+taylor@example.com,subscribed,product_updates
+casey@example.com,unknown,events
