@@ -52,6 +52,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 ### 3.5 Growth, Ventures & Partnerships
 - **Ecosystem Cartographers:** Map ecosystems, scout potential partners, and maintain opportunity graphs in knowledge base.
 - **Venture Analysts:** Run market sizing templates, diligence potential spin-outs, and simulate business scenarios.
+- **Revenue Planner:** Routes every monetization idea through `docs/autonomous_revenue_system.md`, `python/tools/revenue_planning.py`, and `docs/policies/compliance_pack.md` before execution.
 - **Alliance Negotiators:** Generate outreach briefs, contract drafts, and negotiation trees.
 
 ### 3.6 Operations, Finance & Compliance
@@ -78,7 +79,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 
 ### 5.1 Mission Intake & Prioritization
 1. Human sponsor (or previous quarter review) drops intents into `docs/strategy/incoming.md`.
-2. Apex Orchestrator ingests intents, runs scoring instrument (`instruments/strategy/score.sh`), and updates `behaviour.md` with fresh OKRs.
+2. Apex Orchestrator ingests intents, runs scoring instrument (`instruments/strategy/score.sh`), and, for monetization or customer-data paths, requires a `revenue_planning` review against `docs/autonomous_revenue_system.md` and `docs/policies/compliance_pack.md` before updating `behaviour.md` with fresh OKRs.
 3. Portfolio Navigator spawns/updates Domain Studio agents with scoped mandates, dependencies, and resource envelopes.
 
 ### 5.2 Research Sprint Loop
@@ -174,11 +175,11 @@ Store each persona file as a reusable fragment referenced from `agent.system.mai
 ## 9. Cross-Domain Workflow Protocols
 
 ### 9.1 Mission Orchestration Handshake
-1. Apex Orchestrator receives new intent and runs the Scoring Instrument.
+1. Apex Orchestrator receives new intent and runs the Scoring Instrument; if the mission touches revenue, outreach, inboxes, or customer data, it also runs `revenue_planning` and attaches the resulting PASS/HOLD/REJECT decision to the mission packet.
 2. Portfolio Navigator compares active capacity vs. forecast and either:
    - Reprioritizes current missions, or
    - Spins up a new Domain Studio agent with a scoped charter.
-3. Risk & Ethics Governor is pinged asynchronously with the proposed plan to attach mandatory compliance packets before work begins.
+3. Risk & Ethics Governor is pinged asynchronously with the proposed plan to attach mandatory compliance packets before work begins, including `docs/policies/compliance_pack.md` and `docs/autonomous_revenue_system.md` when relevant.
 
 ### 9.2 Research-to-Build Relay
 1. Research Studio Director finalizes experiment bundle and pushes it to `docs/research_exports/<mission>/`.
@@ -209,6 +210,8 @@ Store each persona file as a reusable fragment referenced from `agent.system.mai
 | Component | Location | Purpose |
 | --- | --- | --- |
 | `score.sh` | `instruments/strategy/` | Multi-factor opportunity scoring (impact, effort, risk). |
+| `revenue_planning.py` | `python/tools/` | Structured PASS/HOLD/REJECT review for monetization and personal-data workflows. |
+| `consent_contact_extract.py` | `instruments/custom/consent_contact_extract/` | Consent-only contact extraction for first-party CRM hygiene and support workflows. |
 | `budget_guard.py` | `python/extensions/` (e.g., `_35_budget_guard.py`) | Monitors token/compute usage; triggers behavior adjustments on overruns. |
 | `watchdog.py` | `python/extensions/` (e.g., `_40_watchdog.py`) | Validates outputs, halts workflows on anomalies. |
 | `telemetry_push.sh` | `instruments/ops/` | Publishes mission KPIs to shared dashboards. |
