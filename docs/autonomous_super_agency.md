@@ -78,8 +78,9 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 
 ### 5.1 Mission Intake & Prioritization
 1. Human sponsor (or previous quarter review) drops intents into `docs/strategy/incoming.md`.
-2. Apex Orchestrator ingests intents, runs scoring instrument (`instruments/strategy/score.sh`), and updates `behaviour.md` with fresh OKRs.
-3. Portfolio Navigator spawns/updates Domain Studio agents with scoped mandates, dependencies, and resource envelopes.
+2. Apex Orchestrator screens any monetization, inbox, lead-generation, or personal-data idea with the `revenue_planning` tool before execution.
+3. Only ideas that are clearly compliant move on to the scoring instrument (`instruments/strategy/score.sh`) and fresh OKRs in `behaviour.md`; rejected ideas stay documented for auditability.
+4. Portfolio Navigator spawns/updates Domain Studio agents with scoped mandates, dependencies, and resource envelopes.
 
 ### 5.2 Research Sprint Loop
 1. Scouting Agents continuously run watchlists (scheduled via cron + CLI) and push summaries to knowledge base.
@@ -108,6 +109,11 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 - **Budget Fuses:** Autonomy Comptroller reads telemetry instruments and updates behavior rules if spend > thresholds.
 - **Compliance Hooks:** Policies stored in `docs/policies/` are injected into prompts for any workflow touching regulated domains.
 - **Escalation Matrix:** Only Apex Orchestrator pings the human sponsor, and only when blockers exceed pre-defined severity.
+
+### 5.7 Inbox Analytics and Contact Workflow Constraints
+- Gmail, mailbox, or CRM-derived data may be used only for owner-authorized internal analytics, support routing, CRM hygiene, or other clearly first-party workflows.
+- Any contact export must preserve consent evidence; use `instruments/custom/consent_contact_extract/consent_contact_extract.sh` to keep only opted-in addresses when building downstream CRM inputs.
+- Do not compile, broker, rent, trade, or sell contact lists as a monetization lane, even if the workflow appears technically feasible.
 
 ---
 
