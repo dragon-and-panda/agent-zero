@@ -10,6 +10,7 @@ This document describes how to configure the Agent Zero framework to run a fully
 - **Evidence over opinion:** All major decisions require citations via the knowledge tool, instrumentation logs, or code artifacts.
 - **Continuous memory:** Insights graduate from transient context → working memory → persistent `memory/` or `knowledge/` as they prove reusable.
 - **Governed autonomy:** Safety, compliance, and resource controls are enforced by dedicated watchdog agents that can halt pipelines.
+- **Compliant monetization only:** Revenue workflows must route through `docs/autonomous_revenue_system.md`, `docs/policies/compliance_pack.md`, and `revenue_planning` before activation.
 
 ---
 
@@ -78,7 +79,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 
 ### 5.1 Mission Intake & Prioritization
 1. Human sponsor (or previous quarter review) drops intents into `docs/strategy/incoming.md`.
-2. Apex Orchestrator ingests intents, runs scoring instrument (`instruments/strategy/score.sh`), and updates `behaviour.md` with fresh OKRs.
+2. Apex Orchestrator ingests intents, screens monetization ideas with `revenue_planning`, then runs the scoring instrument (`instruments/strategy/score.sh`) on compliant survivors.
 3. Portfolio Navigator spawns/updates Domain Studio agents with scoped mandates, dependencies, and resource envelopes.
 
 ### 5.2 Research Sprint Loop
@@ -209,11 +210,13 @@ Store each persona file as a reusable fragment referenced from `agent.system.mai
 | Component | Location | Purpose |
 | --- | --- | --- |
 | `score.sh` | `instruments/strategy/` | Multi-factor opportunity scoring (impact, effort, risk). |
+| `revenue_planning.py` | `python/tools/` | Rejects unsafe monetization lanes and recommends compliant alternatives. |
 | `budget_guard.py` | `python/extensions/` (e.g., `_35_budget_guard.py`) | Monitors token/compute usage; triggers behavior adjustments on overruns. |
 | `watchdog.py` | `python/extensions/` (e.g., `_40_watchdog.py`) | Validates outputs, halts workflows on anomalies. |
 | `telemetry_push.sh` | `instruments/ops/` | Publishes mission KPIs to shared dashboards. |
 | `knowledge_ingest.py` | `instruments/research/` | Normalizes scouting outputs and stores them in `knowledge/custom/main`. |
 | `compliance_pack.md` | `docs/policies/` | Canonical policy bundle referenced by Compliance Guardian. |
+| `autonomous_revenue_system.md` | `docs/` | Preferred playbook for compliant autonomous monetization. |
 
 ### Build Steps
 1. **Prompts:** Generate persona files using the template in Section 8 and register them in `agent.system.main.md`.
