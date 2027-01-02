@@ -1,0 +1,32 @@
+[
+  {
+    "email": "ada@example.com",
+    "consent": true,
+    "source": "first_party",
+    "owner_authorized": true
+  },
+  {
+    "email": "grace@example.com",
+    "consent": true,
+    "source": "opt_in",
+    "owner_authorized": true
+  },
+  {
+    "email": "no-consent@example.com",
+    "consent": false,
+    "source": "first_party",
+    "owner_authorized": true
+  },
+  {
+    "email": "scraped@example.net",
+    "consent": true,
+    "source": "scraped",
+    "owner_authorized": true
+  },
+  {
+    "email": "partner@example.org",
+    "consent": true,
+    "source": "licensed",
+    "owner_authorized": true
+  }
+]

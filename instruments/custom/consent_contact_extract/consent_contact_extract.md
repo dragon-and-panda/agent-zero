@@ -42,3 +42,6 @@ python3 instruments/custom/consent_contact_extract/consent_contact_extract.py \
 ```
 
 The output contains only accepted contacts plus rejection reasons for skipped records.
+
+For a safe smoke test, use the synthetic dataset at
+`instruments/custom/consent_contact_extract/examples/synthetic_opt_in_contacts.json`.

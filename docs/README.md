@@ -7,6 +7,7 @@ To begin with Agent Zero, follow the links below for detailed guides on various 
 - **[Usage Guide](usage.md):** Explore GUI features and usage scenarios.
 - **[Architecture Overview](architecture.md):** Understand the internal workings of the framework.
 - **[Autonomous Revenue System](autonomous_revenue_system.md):** Compliance-first blueprint for ethical, autonomous revenue workflows.
+- **[Inbox-to-CRM Playbook](programs/agentic_financial_system/inbox_to_crm_playbook.md):** Safe SOP for owner-authorized Gmail or Workspace triage and first-party CRM hygiene.
 - **[Token Compression Protocol](token_compression_protocol.md):** Run the TCP service and integrate it with clients (including browser extensions).
 - **[Contributing](contribution.md):** Learn how to contribute to the Agent Zero project.
 - **[Troubleshooting and FAQ](troubleshooting.md):** Find answers to common issues and questions.
@@ -64,6 +65,7 @@ To begin with Agent Zero, follow the links below for detailed guides on various 
   - [Submitting a Pull Request](contribution.md#submitting-a-pull-request)
   - [Documentation Stack](contribution.md#documentation-stack)
 - [Autonomous Revenue System](autonomous_revenue_system.md)
+- [Inbox-to-CRM Playbook](programs/agentic_financial_system/inbox_to_crm_playbook.md)
 - [Token Compression Protocol](token_compression_protocol.md)
 - [Troubleshooting and FAQ](troubleshooting.md)
   - [Frequently Asked Questions](troubleshooting.md#frequently-asked-questions)

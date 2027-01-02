@@ -104,6 +104,9 @@ Recommended first-phase loops:
 4. Launch only PASS opportunities or HOLD opportunities after missing approvals and controls are resolved.
 5. Log decisions and learnings in `docs/programs/agentic_financial_system/`.
 
+For the owner-authorized inbox lane, follow
+`docs/programs/agentic_financial_system/inbox_to_crm_playbook.md`.
+
 Good phase 1 candidates:
 
 - opt-in B2B newsletter with sponsor inventory
