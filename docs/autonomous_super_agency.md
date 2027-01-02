@@ -78,7 +78,7 @@ Each archetype maps to a reusable prompt persona stored under `prompts/super-age
 
 ### 5.1 Mission Intake & Prioritization
 1. Human sponsor (or previous quarter review) drops intents into `docs/strategy/incoming.md`.
-2. Apex Orchestrator ingests intents, runs scoring instrument (`instruments/strategy/score.sh`), and updates `behaviour.md` with fresh OKRs.
+2. Apex Orchestrator ingests intents, runs scoring instrument (`instruments/strategy/score.sh`), reviews monetization ideas with `revenue_planning`, and applies the guardrails from `docs/policies/compliance_pack.md` plus `docs/autonomous_revenue_system.md` before updating `behaviour.md` with fresh OKRs.
 3. Portfolio Navigator spawns/updates Domain Studio agents with scoped mandates, dependencies, and resource envelopes.
 
 ### 5.2 Research Sprint Loop
